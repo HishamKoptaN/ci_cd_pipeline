@@ -9,6 +9,13 @@ inputs:
   shorebird_token:
     required: false
     description: "Shorebird API token for calculating build version"
+  package_name:
+    type: string
+    required: true
+  build_name:
+    required: false
+  build_number:
+    required: false
 runs:
   using: "composite"
   steps:
@@ -17,6 +24,8 @@ runs:
         with:
           platform: "android"
           shorebird_token: ${{ inputs.shorebird_token }}
+          build_name: ${{ inputs.build_name }}
+          build_number: ${{ inputs.build_number }}
       - shell: bash
         env:
           GRADLE_OPTS: "-Dorg.gradle.daemon=true -Dorg.gradle.caching=true -Dorg.gradle.vfs.watch=true"
@@ -35,7 +44,7 @@ runs:
         if: inputs.google_play_service_account_json != '' && inputs.track != ''
         uses: r0adkll/upload-google-play@v1
         with:
-          packageName: com.muein.orders
+          packageName: ${{ inputs.package_name }}
           serviceAccountJsonPlainText: ${{ inputs.google_play_service_account_json }}
           releaseFiles: build/app/outputs/bundle/prodRelease/app-prod-release.aab
           tracks: ${{ inputs.track }}
@@ -44,7 +53,4 @@ runs:
           inAppUpdatePriority: 5
       
   
-
-
-
 
