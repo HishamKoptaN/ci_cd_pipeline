@@ -46,7 +46,6 @@ Distribution Layer
 - Variable passing (flavor/env)
 - Pipeline orchestration
 
-
 **Outputs**: `platforms_available`, `version`, `flavor`
 
 ---
@@ -61,7 +60,6 @@ Distribution Layer
 - Artifact generation (AAB/APK/binaries)
 
 **Files**: `20-shorebird-*.yml`, `10-deploy-shorebird-android.yml`
-
 
 ---
 
@@ -133,7 +131,6 @@ Distribution Layer
 **Files**: `build-deploy-web.yml`
 
 See the [Firebase Hosting reusable workflow](docs/firebase-hosting.md) to call the web deploy flow from other projects, [Credential skip guards](docs/secret-guards.md) for empty secrets/vars, and the [Permissions matrix](docs/permissions.md) for caller scope requirements.
-
 ---
 
 ## ⚠️ Golden Rule
