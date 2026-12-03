@@ -23,13 +23,13 @@ jobs:
           env.APP_STORE_CONNECT_ISSUER_ID == '' || env.APP_STORE_CONNECT_API_KEY_ID == ''
         run: echo "::notice title=Skipped iOS release::A required secret or variable is empty; protected steps were skipped"
       - uses: actions/checkout@v7
-      - uses: HishamKoptaN/ci_cd_pipeline/.github/actions/core/setup-flutter@prod
+      - uses: ./.github/actions/core/setup-flutter
       - if: env.SHOREBIRD_TOKEN != ''
-        uses: HishamKoptaN/ci_cd_pipeline/.github/actions/core/setup-shorebird@prod
+        uses: ./.github/actions/core/setup-shorebird
       - if: >-
           env.APP_STORE_CONNECT_API_PRIVATE_KEY != '' && env.APP_STORE_CONNECT_ISSUER_ID != '' &&
           env.APP_STORE_CONNECT_API_KEY_ID != ''
-        uses: HishamKoptaN/ci_cd_pipeline/.github/actions/ios/setup-ios-signing@prod
+        uses: ./.github/actions/ios/setup-ios-signing
         with:
           appstore_issuer_id: ${{ vars.APP_STORE_CONNECT_ISSUER_ID }}
           appstore_api_key_id: ${{ vars.APP_STORE_CONNECT_API_KEY_ID }}

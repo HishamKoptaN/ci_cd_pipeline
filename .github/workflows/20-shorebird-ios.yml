@@ -33,7 +33,7 @@ jobs:
           env.SHOREBIRD_TOKEN != '' && env.DISTRIBUTION_PRIVATE_KEY_BASE64 != '' &&
           env.APP_STORE_CONNECT_ISSUER_ID != '' && env.APP_STORE_CONNECT_API_KEY_ID != '' &&
           env.APP_STORE_CONNECT_API_PRIVATE_KEY != ''
-        uses: HishamKoptaN/ci_cd_pipeline/.github/actions/ios/shorebird-ios-dry-patch@prod
+        uses: ./.github/actions/ios/shorebird-ios-dry-patch
         with:
           flavor: ${{ github.ref_name }}
           shorebird_token: ${{ secrets.SHOREBIRD_TOKEN }}
@@ -44,10 +44,10 @@ jobs:
   shorebird_ios_patch:
     needs: check
     if: ${{ needs.check.outputs.build_type == 'patch' }}
-    uses: HishamKoptaN/ci_cd_pipeline/.github/workflows/20-shorebird-ios-patch.yml@prod
+    uses: ./.github/workflows/20-shorebird-ios-patch.yml
     secrets: inherit
   shorebird_ios_release:
     needs: check
     if: ${{ needs.check.outputs.build_type == 'release' }}
-    uses: HishamKoptaN/ci_cd_pipeline/.github/workflows/30-ios-release.yml@prod
+    uses: ./.github/workflows/30-ios-release.yml
     secrets: inherit
