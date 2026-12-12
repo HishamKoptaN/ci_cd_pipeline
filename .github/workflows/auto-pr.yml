@@ -18,7 +18,11 @@ jobs:
         if: env.GITHUB_TOKEN == ''
         run: echo "::notice title=Skipped Auto PR::GITHUB_TOKEN is empty; protected steps were skipped"
       - uses: actions/checkout@v7
+      # Tolerate HTTP 422 when the branch was already merged into dev
+      # (no commits between branches) or a PR already exists for it;
+      # a failed best-effort PR creation must not fail the whole run.
       - if: env.GITHUB_TOKEN != ''
+        continue-on-error: true
         uses: diillson/auto-pull-request@v1.0.1
         with:
           source_branch: ""
